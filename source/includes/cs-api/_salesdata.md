@@ -149,7 +149,7 @@ By default the book-date is used.
 | `workshop_order.identification.lock_number`                          | `?string`              | The lock number if set                                                                                                                                         |
 | `workshop_order.identification.lock_number_2`                        | `?string`              | The lock number_2 if set                                                                                                                                       |
 | `workshop_order.identification.serial_number`                        | `?string`              | The serial number if set                                                                                                                                       |
-| `workshop_order.identification.velopass_code`                        | `?string`              | The velopass code if set                                                                                                                                       |
+| `workshop_order.identification.object_registration_code`                        | `?string`              | The object registration code if set                                                                                                                                       |
 | `data[].sales_items`                                                 | `object[]`             | Array with sold items                                                                                                                                          |
 | `data[].sales_items[].sales_item_id`                                 | `integer`              | Unique sales item ID e.g. `63883`                                                                                                                              |
 | `data[].sales_items[].sales_transaction_number`                      | `?integer`             | If this is an order item and invoice is created, this is the sales-transaction-number e.g. `63883` (omitted if the sales-data is based from sales-transaction) |
@@ -245,7 +245,7 @@ By default the book-date is used.
 | `data[].sales_items[].identification.serial_number`                  | `?string`              | Serial number e.g. `975-0528-1296-2005-06`                                                                                                                     |
 | `data[].sales_items[].identification.imei_number`                    | `?string`              | IMEI number e.g. `975-0528-1296-2005-06`                                                                                                                       |
 | `data[].sales_items[].identification.license_plate_number`           | `?string`              | License plate number e.g. `DT-GX-22`                                                                                                                           |
-| `data[].sales_items[].identification.velopass_code`                  | `?string`              | Velopass code e.g. `VP3D3G4KD3`                                                                                                                                |
+| `data[].sales_items[].identification.object_registration_code`                  | `?string`              | Object registration code e.g. `VP3D3G4KD3`                                                                                                                                |
 | `data[].sales_items[].identification.warehouse_stock_item_id`        | `?integer`             | For warehouse accounts the stock item ID if known e.g. `1000`                                                                                                  |
 | `data[].sales_items[].identification.warehouse_outbound_shipment_id` | `?integer`             | For warehouse accounts the outbound shipment ID if known e.g. `10033`                                                                                          |
 | `pagination.next_url`                                                | `?string`              | URL to next result set `null` if no more data  e.g. `https://api.cyclesoftware.nl/api/v2/salesdata/transactions.json?token=NDA3MzcwNT....lBVmUw`               |
@@ -359,7 +359,7 @@ Content-length: 19744
                      "lock_number": null,
                      "lock_number_2": null,
                      "serial_number": null,
-                     "velopass_code": null
+                     "object_registration_code": null
               },
             },
             "sales_items": [
@@ -705,7 +705,7 @@ Content-length: 19744
                         "serial_number": null,
                         "imei_number": null,
                         "license_plate_number": null,
-                        "velopass_code": null
+                        "object_registration_code": null
                     }
                 },
                 {

@@ -55,7 +55,7 @@ Get info for a specific stock object
 | `identification.serial_number`        | `string`   | `omitable` | The serial number e.g. `SL3332323`                                                           |
 | `identification.imei_number`          | `string`   | `omitable` | The imei number e.g. `IMEI23322323`                                                          |
 | `identification.license_plate_number` | `string`   | `omitable` | The license plate number e.g. `xx-yy-zz`                                                     |
-| `identification.velopass_code`        | `string`   | `omitable` | The velopass code e.g. `VP12EH6745`                                                          |
+| `identification.object_registration_code`        | `string`   | `omitable` | The object registration code e.g. `VP12EH6745`                                                          |
 | `images`                              | `object[]` | `false`    | List of images                                                                               |
 | `images[].date_modified`              | `datetime` | `false`    | Date modification e.g. `2025-10-01 12:00:00`                                                 |
 | `images[].url_large`                  | `string`   | `false`    | URL the large image e.g. `https://cdn.cyclesoftware.nl/app/img/artPic_public_L_1.jpg`        |

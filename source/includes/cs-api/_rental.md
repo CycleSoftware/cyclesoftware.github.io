@@ -64,7 +64,7 @@ Content-length: 1530
         "model_name": "BLOCKBUSTER",
         "color": "Zwart mat",
         "gears": "7",
-        "purchase_price_cents": 150000,
+        "purchase_price_ex_vat_cents": 150000,
         "internal_workshop_order_costs_ex_vat_cents": null,
         "year_description": "2015",
         "size": "",

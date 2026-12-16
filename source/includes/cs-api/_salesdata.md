@@ -135,7 +135,8 @@ By default the book-date is used.
 | `workshop_order.object.sub_category_name`                            | `string`               | Sub-category name of repair object e.g. `Heren`                                                                                                                |
 | `workshop_order.object.model_name`                                   | `string`               | Model name of repair object e.g. `Cosmo CS 1`                                                                                                                  |
 | `workshop_order.object.object_id`                                    | `integer`              | Object ID of repair object e.g. `16782`                                                                                                                        |
-| `workshop_order.object.size`                                         | `string`               | Size description of repair object e.g. `L`                                                                                                                     |
+| `workshop_order.object.size`                                         | `string`               | Frame height in cm of repair object, or the size description when there is no height e.g. `L`                                                                  |
+| `workshop_order.object.frame_size_supplier`                          | `string`               | Size description of repair object e.g. `L`, empty when not set                                                                                                 |
 | `workshop_order.object.year`                                         | `?int`                 | Model year of repair object or `null`                                                                                                                          |
 | `data[].workshop_order.identification`                               | `object`               | Identifications of repair object                                                                                                                               |
 | `workshop_order.identification.battery_number`                       | `?string`              | The battery number if set                                                                                                                                      |
@@ -345,6 +346,7 @@ Content-length: 19744
                       "model_name": "Cosmo CS 1",
                       "object_id": 19224,
                       "size": "L",
+                      "frame_size_supplier": "L",
                       "year": 2019
                 },
                 "identification": {

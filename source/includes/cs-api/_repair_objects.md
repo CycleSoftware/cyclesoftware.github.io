@@ -21,6 +21,8 @@ Read, create or update repair objects for a customer
 | `model_year`                 | `string`                        | <code>PUT&#124;POST</code> | Model year e.g. `2017`                                                                     |
 | `color`                      | `string`                        | <code>PUT&#124;POST</code> | Color of object e.g. `Black`                                                               |
 | `variant`                    | `string`                        | <code>PUT&#124;POST</code> | Variant name e.g. `Heren`                                                                  |
+| `size`                       | `string`                        | <code>PUT&#124;POST</code> | Frame height in cm e.g. `57`. Text is split: `57 cm` becomes `57`, `D53` becomes `53` with `D53` as `frame_size_supplier` and `M` is only stored as `frame_size_supplier`. Max. 30 characters |
+| `frame_size_supplier`        | `string`                        | <code>PUT&#124;POST</code> | Frame size description e.g. `M`. Max. 30 characters                                        |
 | `phone_number_id`            | `string`                        | <code>PUT&#124;POST</code> | Phone number ID for communication e.g. `12345`                                             |
 | `license_plate`              | `string`                        | <code>PUT&#124;POST</code> | License plate number e.g. `xx-zz-yy`                                                       |
 | `km_mileage`                 | `string`                        | <code>PUT&#124;POST</code> | Kilometer age e.g. `200`                                                                   |
@@ -111,6 +113,8 @@ X-RateLimit-Daily-Reset: 1678230000
             "model_year": "",
             "color": "Scumzilver",
             "variant": "Dames",
+            "size": "53",
+            "frame_size_supplier": "D53",
             "phone_number_id": "mob",
             "license_plate": "",
             "km_mileage": "0",
@@ -149,6 +153,8 @@ X-RateLimit-Daily-Reset: 1678230000
             "model_year": "2017",
             "color": "color",
             "variant": "Heren",
+            "size": "57",
+            "frame_size_supplier": "M",
             "phone_number_id": "12345",
             "license_plate": "license_plate",
             "km_mileage": "200",
@@ -228,6 +234,8 @@ X-RateLimit-Daily-Reset: 1678230000
         "model_year": "",
         "color": "Scumzilver",
         "variant": "Dames",
+        "size": "53",
+        "frame_size_supplier": "D53",
         "phone_number_id": "mob",
         "license_plate": "",
         "km_mileage": "0",
@@ -266,6 +274,8 @@ X-RateLimit-Daily-Reset: 1678230000
         "model_year": "2017",
         "color": "color",
         "variant": "Heren",
+        "size": "57",
+        "frame_size_supplier": "M",
         "phone_number_id": "12345",
         "license_plate": "license_plate",
         "km_mileage": "200",
@@ -346,6 +356,8 @@ X-RateLimit-Daily-Reset: 1678230000
           "model_year": "",
           "color": "Scumzilver",
           "variant": "Dames",
+          "size": "53",
+          "frame_size_supplier": "D53",
           "phone_number_id": "mob",
           "license_plate": "",
           "km_mileage": "0",
@@ -384,6 +396,8 @@ X-RateLimit-Daily-Reset: 1678230000
           "model_year": "2017",
           "color": "color",
           "variant": "Heren",
+          "size": "57",
+          "frame_size_supplier": "M",
           "phone_number_id": "12345",
           "license_plate": "license_plate",
           "km_mileage": "200",
@@ -466,6 +480,8 @@ X-RateLimit-Daily-Reset: 1678230000
     "model_year": "",
     "color": "Scumzilver",
     "variant": "Dames",
+    "size": "53",
+    "frame_size_supplier": "D53",
     "phone_number_id": "mob",
     "license_plate": "",
     "km_mileage": "0",
@@ -551,6 +567,8 @@ X-RateLimit-Daily-Reset: 1678230000
     "model_year": "",
     "color": "Scumzilver",
     "variant": "Dames",
+    "size": "53",
+    "frame_size_supplier": "D53",
     "phone_number_id": "mob",
     "license_plate": "",
     "km_mileage": "0",
@@ -621,6 +639,8 @@ Content-length: 620
     "model_year": "2017",
     "color": "color",
     "variant": "Heren",
+    "size": "57",
+    "frame_size_supplier": "M",
     "phone_number_id": "12345",
     "license_plate": "license_plate",
     "km_mileage": "200",
@@ -663,6 +683,8 @@ X-RateLimit-Daily-Reset: 1678230000
     "model_year": "2017",
     "color": "color",
     "variant": "Heren",
+    "size": "57",
+    "frame_size_supplier": "M",
     "phone_number_id": "12345",
     "license_plate": "license_plate",
     "km_mileage": "200",
@@ -723,6 +745,8 @@ Content-length: 853
     "model_year": "2023",
     "color": "Carbon´n´blue",
     "variant": "Dames",
+    "size": "53",
+    "frame_size_supplier": "D53",
     "phone_number_id": "mob"
 }
 ```
@@ -751,6 +775,8 @@ X-RateLimit-Daily-Reset: 1678230000
     "model_year": "2023",
     "color": "Carbon´n´blue",
     "variant": "Dames",
+    "size": "53",
+    "frame_size_supplier": "D53",
     "phone_number_id": "mob",
     "license_plate": "",
     "km_mileage": "0",

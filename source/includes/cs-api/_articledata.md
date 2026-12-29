@@ -684,7 +684,8 @@ If you want to list all articles in your own enviroment regardless of the e-comm
 | `data[].properties<:property_name>.values[].code_international` | `?string`    | `true`    | If the data-type refers to a code list, this is the international code value e.g. `1`                                                        |
 | `data[].properties<:property_name>.values[].value`              | `mixed`      | `false`   | The value of the property, the structure depends on `data[].properties<:property_name>.type` e.g. `2021`                                     |
 | `data[].stock`                                                  | `?object`    | `false`   | Only present for non object entries, contains stock information within stores                                                                |
-| `data[].stock.available`                                        | `boolean`    | `false`   | `true` if there is stock available within stores e.g. `false`                                                                                |
+| `data[].stock.available`                                        | `boolean`    | `false`   | `true` if there is stock available within stores, always `true` for non stock keeping articles e.g. `false`                                                                                |
+| `data[].stock.stock_type`                                       | `integer`    | `false`   | Stock type, see `stock_types`: `10` stock keeping, `20` non stock keeping (no stock is kept)                                  |
 | `data[].stock.stores`                                           | `object`     | `false`   | Array with object information per store-id                                                                                                   |
 | `data[].stock.stores[].store_id`                                | `integer`    | `false`   | Store ID e.g. `1`                                                                                                                            |
 | `data[].stock.stores[].stock_level`                             | `integer`    | `false`   | Stock level in this store e.g. `0`                                                                                                           |
@@ -1044,6 +1045,7 @@ Accept: application/json
       },
       "stock": {
         "available": false,
+        "stock_type": 10,
         "stores": [
           {
             "store_id": 1,
@@ -1964,6 +1966,7 @@ Apply batch updates to articles.
 | `updates[].min_stock`                   | `integer`  | `false`  | Minimal stock level e.g. `10`                                                                                                                                |
 | `updates[].max_stock`                   | `integer`  | `false`  | Maximum stock level e.g. `20`                                                                                                                                |
 | `updates[].stock`                       | `integer`  | `false`  | Stock level e.g. `1`. You can not update the stock if stock is already non-zero.                                                                             |
+| `updates[].stock_type`                  | `integer`  | `false`  | `10` stock keeping, `20` non stock keeping, see `/api/v1/common/enum/stock-types.json`. `20` requires stock `0` in every store                                               |
 | `updates[].pos_promo_price_cents`       | `integer`  | `false`  | Promo price in cents e.g. `5750` (disabled if `0`)                                                                                                           |
 | `updates[].pos_promo_price_from`        | `?date`    | `false`  | The date for promo price interval start e.g. `2022-01-01` or `null`                                                                                          |
 | `updates[].pos_promo_price_until`       | `?date`    | `false`  | The date for promo price interval until e.g. `2022-01-01` or `null`                                                                                          |
@@ -2006,6 +2009,7 @@ Apply batch updates to articles.
 | `results[].article.min_stock`                   | `integer`  | `false`  |           | Minimal stock level e.g. `10`                                                                                                                                                                                                                                                               |
 | `results[].article.max_stock`                   | `integer`  | `false`  |           | Maximum stock level e.g. `20`                                                                                                                                                                                                                                                               |
 | `results[].article.stock`                       | `integer`  | `false`  |           | Stock level e.g. `1`                                                                                                                                                                                                                                                                        |
+| `results[].article.stock_type`                  | `integer`  | `false`  |           | Stock type e.g. `10`                                                                                                                                                                                                                                                                        |
 | `results[].article.pos_promo_price_cents`       | `integer`  | `false`  |           | Promo price in cents e.g. `5750` (disabled if `0`)                                                                                                                                                                                                                                          |
 | `results[].article.pos_promo_price_from`        | `date`     | `true`   |           | The date for promo price interval start e.g. `2022-01-01`                                                                                                                                                                                                                                   |
 | `results[].article.pos_promo_price_until`       | `date`     | `true`   |           | The date for promo price interval until e.g. `2022-01-01`                                                                                                                                                                                                                                   |
@@ -2055,6 +2059,7 @@ Accept: application/json
             "ecommerce_promo_price_from": null,
             "ecommerce_promo_price_until": null,
             "stock": 20,
+            "stock_type": 10,
             "max_stock": 17,
             "min_stock": 13,
             "custom_variable_1": "Variable 1",
@@ -2134,6 +2139,7 @@ Content-length: 19744
                 "ecommerce_promo_price_from": null,
                 "ecommerce_promo_price_until": null,
                 "stock": 20,
+                "stock_type": 10,
                 "max_stock": 17,
                 "min_stock": 13,
                 "custom_variable_1": "Variable 1",
@@ -2171,6 +2177,7 @@ Content-length: 19744
                 "ecommerce_promo_price_from": null,
                 "ecommerce_promo_price_until": null,
                 "stock": 20,
+                "stock_type": 10,
                 "max_stock": 17,
                 "min_stock": 13,
                 "custom_variable_1": "",

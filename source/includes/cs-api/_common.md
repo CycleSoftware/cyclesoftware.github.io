@@ -23,6 +23,7 @@ Get a set of enums with identifiers and descriptions used in various APIs
 | Subject                   | Description                                                                                 |
 |---------------------------|---------------------------------------------------------------------------------------------|
 | `sales_order_types`       | Sales order type descriptions                                                               |
+| `stock_types`             | Article stock types: `10` stock keeping, `20` non stock keeping                             |
 | `sales_order_status`      | Sales order status descriptions                                                             |
 | `sales_order_item_status` | Sales order item status descriptions                                                        |
 | `cancellation_types`      | Cancellation reasons                                                                        |
